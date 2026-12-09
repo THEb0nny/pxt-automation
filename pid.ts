@@ -7,6 +7,7 @@ namespace automation {
      */
     //% fixedInstances
     export class PIDController {
+        
         /*
         ** proportional gain
         */

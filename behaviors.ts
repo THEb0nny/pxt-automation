@@ -1,9 +1,11 @@
 namespace automation {
+
     /**
-     * A behavior
+     * A behavior.
      */
     //%
     export class Behavior {
+
         active: boolean;
 
         constructor() {
@@ -11,7 +13,7 @@ namespace automation {
         }
 
         /**
-         * Called on each behavior iteration even for suppresed behaviors
+         * Called on each behavior iteration even for suppresed behaviors.
          * @param elapsed milli seconds since last call
          */
         update(elapsed: number) {
@@ -35,7 +37,7 @@ namespace automation {
     }
 
     /**
-     * A manager for behaviors
+     * A manager for behaviors.
      */
     //%
     export class BehaviorManager {
@@ -53,7 +55,7 @@ namespace automation {
         }
 
         /**
-         * Adds a new behavior to the behavior manager
+         * Adds a new behavior to the behavior manager.
          * @param behavior the behavior to add
          */
         //% group="Behaviors"
@@ -65,7 +67,7 @@ namespace automation {
         }
 
         /**
-         * Starts the behavior control loop
+         * Starts the behavior control loop.
          */
         //%  group="Behaviors"
         start(): void {
@@ -75,7 +77,7 @@ namespace automation {
         }
 
         /**
-         * Stops the execution loop
+         * Stops the execution loop.
          */
         stop(): void {
             this._state = BehaviorManagerState.StopPending;
@@ -131,8 +133,9 @@ namespace automation {
     }
 
     let _manager: BehaviorManager;
+
     /**
-     * Adds the behavior and starts it
+     * Adds the behavior and starts it.
      * @param behavior a behavior
      */
     //% blockId=behaviorsAddBehavior block="add behavior %behavior"
