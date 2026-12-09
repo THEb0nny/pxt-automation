@@ -15,10 +15,15 @@ namespace automation {
 
         /**
          * Sets the number of samples in the filter
-         * @param length number of samples in the moving average filter
+         * @param length number of samples in the moving average filter, eg: 5
          */
-        //% blockId=automationMASetLength block="set %filter|length to %length"
-        //% group="Filters" blockGap=8
+        //% blockId=automationMASetLength
+        //% block="set $filter|length to $length"
+        //% weight=100
+        //% blockGap=8
+        //% group="Filters"
+        //% length.defl=5
+        //% length.min=1
         setLength(length: number) {
             this.length = length >> 0;
             this.values = undefined;
@@ -28,10 +33,13 @@ namespace automation {
 
         /**
          * Adds a new value to the filter and computes the filtered value
-         * @param newValue 
+         * @param newValue new sample value, eg: 0
          */
-        //% blockId=automationMAFilter block="%filter|filter %newValue"
-        //% group="Filters" blockGap=8
+        //% blockId=automationMAFilter
+        //% block="$filter|filter $newValue"
+        //% weight=90
+        //% blockGap=8
+        //% group="Filters"
         filter(newValue: number): number {
             // no filtering!
             if (this.length <= 1) return newValue;

@@ -2,6 +2,12 @@
     "name": "automation",
     "version": "0.0.3",
     "description": "Automation, Process Control, Systems and Controls",
+    "public": true,
+    "icon": "icon.png",
+    "preferredEditor": "tsprj",
+    "dependencies": {
+        "core": "*"
+    },
     "files": [
         "README.md",
         "ns.ts",
@@ -11,11 +17,5 @@
     ],
     "testFiles": [
         "test.ts"
-    ],
-    "public": true,
-    "dependencies": {
-        "core": "*"
-    },
-    "preferredEditor": "tsprj",
-    "icon": "icon.png"
+    ]
 }

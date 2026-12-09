@@ -8,63 +8,40 @@ namespace automation {
     //% fixedInstances
     export class PIDController {
         
-        /*
-        ** proportional gain
-        */
         //% blockCombine 
-        public kp: number;
-        /*
-        ** integral gain
-        */
-        //% blockCombine
-        public ki: number;
-        /*
-        * derivative gain
-        */
-        //% blockCombine
-        public kd: number;
-        /*
-        ** anti windup recovery, 0..1
-        */
-        //% blockCombine
-        public kt: number;
-        /*
-        * derivative gain limit
-        */
-        //% blockCombine
-        public N: number;
-        /*
-        * Proportional set point weight        
-        */
-        //% blockCombine
-        public b: number;
-        /*
-        * set point
-        */
-        //% blockCombine
-        public ysp: number;
-        /* 
-        * current state value
-        */
-        //% blockCombine
-        public y: number;
-        /*
-        * current control value
-        */
-        //% blockCombine
-        public u: number;
-        /*
-        * minimum control value
-        */
-        //% blockCombine
-        public ulow: number;
-        /*
-        * maximum control value
-        */
-        //% blockCombine
-        public uhigh: number;
+        public kp: number; // Proportional gain
 
-        // assign this value to log internal data
+        //% blockCombine
+        public ki: number; // Integral gain
+
+        //% blockCombine
+        public kd: number; // Derivative gain
+
+        //% blockCombine
+        public kt: number; // Anti windup recovery, 0..1
+
+        //% blockCombine
+        public N: number; // Derivative gain limit
+        
+        //% blockCombine
+        public b: number; // Proportional set point weight
+        
+        //% blockCombine
+        public ysp: number; // Set point
+
+        //% blockCombine
+        public y: number; // Current state value
+        
+        //% blockCombine
+        public u: number; // Current control value
+        
+        //% blockCombine
+        public ulow: number; // Minimum control value
+        
+        //% blockCombine
+        public uhigh: number; // Maximum control value
+
+        // Assign this value to log internal data
         public log: (name: string, value: number) => void;
 
         private I: number;
@@ -86,10 +63,12 @@ namespace automation {
         }
 
         /**
-         * Reset pid instance. Do a reset after setting the coefficients and limit range.
-         * @param pid necessary pid for reset
+         * Resets the PID state (integral and derivative). Recommended after changing gains or limits.
          */
-        //% blockId=pidReset block="reset %pid"
+        //% blockId=pidReset
+        //% block="reset $pid"
+        //% weight=80
+        //% blockGap=8
         //% group=PID
         reset() {
             this.I = 0;
@@ -98,15 +77,18 @@ namespace automation {
 
         /**
          * Sets the PID gains.
-         * @param kp proportional gain
-         * @param ki integral gain
-         * @param kd derivative gain
+         * @param kp proportional gain, eg: 1
+         * @param ki integral gain, eg: 0
+         * @param kd derivative gain, eg: 0
          * @param b setpoint weight, eg: 0.9
          */
-        //% blockId=pidSetGains block="set %pid|gains kp %kp|ki %ki|kd %kd"
+        //% blockId=pidSetGains
+        //% block="set $pid|gains kp $kp|ki $ki|kd $kd"
+        //% weight=100
+        //% blockGap=8
         //% group=PID
         //% inlineInputMode=inline
-        //% weight=99
+        //% kp.defl=1
         setGains(kp: number, ki: number, kd: number, b: number = 1) {
             kp = Math.max(0, kp);
             ki = Math.max(0, ki);
@@ -128,7 +110,13 @@ namespace automation {
          * @param low lowest control value, eg: -100
          * @param high highest control value, eg: 100
          */
-        //% blockId=pidSetSaturation block="set %pid|control saturation from %low|to %high"        
+        //% blockId=pidSetSaturation
+        //% block="set $pid|control saturation from $low|to $high"
+        //% weight=90
+        //% blockGap=8
+        //% group=PID
+        //% low.defl=-100
+        //% high.defl=100
         setControlSaturation(low: number, high: number) {
             this.ulow = low;
             this.uhigh = high;
@@ -136,30 +124,42 @@ namespace automation {
 
         /**
          * Sets the derivative filter gain.
-         * @param N the filter gain, eg:10
+         * @param N the filter gain, eg: 10
          */
-        //% blockId=pidSetDerivativeFilter block="set %pid|derivative filter %N"
-        //% N.min=2 N.max=20
+        //% blockId=pidSetDerivativeFilter
+        //% block="set $pid|derivative filter $N"
+        //% weight=85
+        //% blockGap=8
         //% group=PID
+        //% N.defl=10
+        //% N.min=2 N.max=20
         setDerivativeFilter(N: number) {
             this.N = Math.clamp(2, 20, N);
         }
 
         /**
          * Updates the desired setpoint.
-         * @param ysp 
+         * @param ysp desired setpoint, eg: 0
          */
-        //% blockId=pidSetPoint block="set %pid|point to %ysp"
+        //% blockId=pidSetPoint
+        //% block="set $pid|point to $ysp"
+        //% weight=95
+        //% blockGap=8
+        //% group=PID
         setPoint(ysp: number) {
             this.ysp = ysp;
         }
 
         /**
          * Computes the output based on the system state.
+         * @param timestep elapsed time in milliseconds, eg: 20
+         * @param y current state value, eg: 0
          */
-        //% blockId=pidCompute block="%pid|compute for timestep %timestep|(ms) at state %y"
+        //% blockId=pidCompute
+        //% block="$pid|compute for timestep $timestep|(ms) at state $y"
+        //% weight=70
         //% group=PID
-        //% weight=100
+        //% timestep.defl=20
         compute(timestep: number, y: number): number {
             const h = timestep / 1000.0;
             const K = this.kp;

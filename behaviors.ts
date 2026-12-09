@@ -69,7 +69,7 @@ namespace automation {
         /**
          * Starts the behavior control loop.
          */
-        //%  group="Behaviors"
+        //% group="Behaviors"
         start(): void {
             if (this._state == BehaviorManagerState.Running) return;
             this._state = BehaviorManagerState.Running;
@@ -138,8 +138,10 @@ namespace automation {
      * Adds the behavior and starts it.
      * @param behavior a behavior
      */
-    //% blockId=behaviorsAddBehavior block="add behavior %behavior"
-    //% weight=100 group="Behaviors"
+    //% blockId=behaviorsAddBehavior
+    //% block="add behavior $behavior"
+    //% weight=100
+    //% group="Behaviors"
     export function addBehavior(behavior: Behavior) {
         if (!_manager) {
             _manager = new BehaviorManager();

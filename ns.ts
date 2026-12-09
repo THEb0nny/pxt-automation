@@ -1,8 +1,10 @@
 /**
  * Automation, process control and robotic controllers
  */
-//% groups="['PID', `Filters', 'Behaviors']"
-//% color=#909090 weight=80 icon="\uf277"
+//% color="#909090"
+//% icon="\uf277"
+//% weight=80
+//% groups='["PID", "Filters", "Behaviors"]'
 namespace automation {
 
 }
