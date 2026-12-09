@@ -13,7 +13,10 @@
         "ns.ts",
         "behaviors.ts",
         "pid.ts",
-        "moving-average-filter.ts"
+        "moving-average-filter.ts",
+        "_locales/ru/automation-strings.json",
+        "_locales/ru/automation-jsdoc-strings.json",
+        "_locales/ru/README.md"
     ],
     "testFiles": [
         "test.ts"

@@ -1,0 +1,20 @@
+{
+  "automation.MovingAverageFilter.filter|block": "$filter|фильтровать $newValue",
+  "automation.MovingAverageFilter.setLength|block": "установить длину $filter|равной $length",
+  "automation.PIDController.compute|block": "$pid|вычислить за шаг $timestep|(мс) при состоянии $y",
+  "automation.PIDController.reset|block": "сбросить $pid",
+  "automation.PIDController.setControlSaturation|block": "установить для $pid|ограничение управления от $low|до $high",
+  "automation.PIDController.setDerivativeFilter|block": "установить для $pid|фильтр производной $N",
+  "automation.PIDController.setGains|block": "установить для $pid|коэффициенты kp $kp|ki $ki|kd $kd",
+  "automation.PIDController.setPoint|block": "установить для $pid|уставку $ysp",
+  "automation.addBehavior|block": "добавить поведение $behavior",
+  "automation.movingAverageFilter1|block": "фильтр скользящего среднего 1",
+  "automation.movingAverageFilter2|block": "фильтр скользящего среднего 2",
+  "automation.movingAverageFilter3|block": "фильтр скользящего среднего 3",
+  "automation.movingAverageFilter4|block": "фильтр скользящего среднего 4",
+  "automation|block": "Автоматизация",
+  "{id:category}Automation": "Автоматизация",
+  "{id:group}Behaviors": "Поведение",
+  "{id:group}Filters": "Фильтры",
+  "{id:group}PID": "ПИД"
+}
