@@ -13,7 +13,7 @@ A Proportional-Integral-Derivative control is a classic control structure in aut
 The user needs to define 3 gains (``Kp``, ``Ki``, ``Kd``) to tune the controller.
 Four pre-allocated instances are available: ``pid1``–``pid4``.
 
-See Reference: [Feedback System, Karl Johan Astrom & Rickard M. Murry](https://press.princeton.edu/titles/8701.html)
+See Reference: [Feedback Systems, Karl Johan Åström & Richard M. Murray](https://fbsbook.org/)
 
 * ``setGains(kp, ki, kd, b?)``: sets the PID gains (and optional setpoint weight ``b``).
 * ``setPoint(ysp)``: sets the target setpoint.
