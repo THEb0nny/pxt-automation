@@ -6,7 +6,8 @@
         "README.md",
         "ns.ts",
         "behaviors.ts",
-        "pid.ts"
+        "pid.ts",
+        "moving-average-filter.ts"
     ],
     "testFiles": [
         "test.ts"
