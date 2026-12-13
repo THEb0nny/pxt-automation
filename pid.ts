@@ -3,7 +3,7 @@ namespace automation {
     /**
      * A PID controller.
      * 
-     * Reference: Feedback System, Karl Johan Astrom & Rickard M. Murry
+     * Reference: Feedback System, Karl Johan Astrom & Rickard M. Murry.
      */
     //% fixedInstances
     export class PIDController {

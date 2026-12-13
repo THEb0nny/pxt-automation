@@ -1,5 +1,5 @@
 {
-  "automation": "Автоматизация, управление процессами и контроллеры для робототехники",
+  "automation": "Автоматизация, управление процессами и контроллеры для робототехники.",
   "automation.Behavior": "Поведение.",
   "automation.Behavior.update": "Вызывается на каждой итерации поведения, даже для подавленных поведений.",
   "automation.Behavior.update|param|elapsed": "миллисекунд с момента последнего вызова",
@@ -13,7 +13,7 @@
   "automation.MovingAverageFilter.filter|param|newValue": "новое значение отсчёта",
   "automation.MovingAverageFilter.setLength": "Устанавливает количество отсчётов в фильтре скользящего среднего.",
   "automation.MovingAverageFilter.setLength|param|length": "количество отсчётов в фильтре скользящего среднего",
-  "automation.PIDController": "ПИД-регулятор.\n\nИсточник: Feedback Systems, Karl Johan Åström & Richard M. Murray",
+  "automation.PIDController": "ПИД-регулятор.\n\nИсточник: Feedback Systems, Karl Johan Åström & Richard M. Murray.",
   "automation.PIDController.compute": "Вычисляет выходное значение на основе состояния системы.",
   "automation.PIDController.compute|param|timestep": "прошедшее время в миллисекундах",
   "automation.PIDController.compute|param|y": "текущее значение состояния",

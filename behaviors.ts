@@ -92,8 +92,9 @@ namespace automation {
                 const n = bvs.length;
 
                 // update all behaviors, even supprsed
-                for (let i = 0; i < n; ++i)
+                for (let i = 0; i < n; ++i) {
                     bvs[i].update(elapsed);
+                }
 
                 // poll non-suppressed behaviors
                 for (let i = 0; i < n; ++i) {
