@@ -1,0 +1,20 @@
+{
+  "automation.MovingAverageFilter.filter|block": "$filter|suodata $newValue",
+  "automation.MovingAverageFilter.setLength|block": "aseta suodattimen $filter|pituudeksi $length",
+  "automation.PIDController.compute|block": "$pid|laske aika-askeleelle $timestep|(ms) tilassa $y",
+  "automation.PIDController.reset|block": "nollaa $pid",
+  "automation.PIDController.setControlSaturation|block": "aseta säätimen $pid|ohjausrajat $low|– $high",
+  "automation.PIDController.setDerivativeFilter|block": "aseta säätimen $pid|derivaattasuodatin $N",
+  "automation.PIDController.setGains|block": "aseta säätimen $pid|vahvistukset kp $kp|ki $ki|kd $kd",
+  "automation.PIDController.setPoint|block": "aseta säätimen $pid|asetusarvo $ysp",
+  "automation.addBehavior|block": "lisää käyttäytyminen $behavior",
+  "automation.movingAverageFilter1|block": "liukuvan keskiarvon suodatin 1",
+  "automation.movingAverageFilter2|block": "liukuvan keskiarvon suodatin 2",
+  "automation.movingAverageFilter3|block": "liukuvan keskiarvon suodatin 3",
+  "automation.movingAverageFilter4|block": "liukuvan keskiarvon suodatin 4",
+  "automation|block": "Automaatio",
+  "{id:category}Automation": "Automaatio",
+  "{id:group}Behaviors": "Käyttäytyminen",
+  "{id:group}Filters": "Suodattimet",
+  "{id:group}PID": "PID"
+}

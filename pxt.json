@@ -16,7 +16,10 @@
         "moving-average-filter.ts",
         "_locales/ru/automation-strings.json",
         "_locales/ru/automation-jsdoc-strings.json",
-        "_locales/ru/README.md"
+        "_locales/ru/README.md",
+        "_locales/fi/automation-strings.json",
+        "_locales/fi/automation-jsdoc-strings.json",
+        "_locales/fi/README.md"
     ],
     "testFiles": [
         "test.ts"
