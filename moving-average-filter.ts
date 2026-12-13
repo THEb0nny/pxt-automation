@@ -1,9 +1,11 @@
 namespace automation {
+
     /**
-     * A moving average filter
+     * A moving average filter.
      */
     //% fixedInstances
     export class MovingAverageFilter {
+        
         private length: number;
         private values: number[];
         private insertion: number;
@@ -14,7 +16,7 @@ namespace automation {
         }
 
         /**
-         * Sets the number of samples in the filter
+         * Sets the number of samples in the moving average filter.
          * @param length number of samples in the moving average filter, eg: 5
          */
         //% blockId=automationMASetLength
@@ -32,7 +34,7 @@ namespace automation {
         }
 
         /**
-         * Adds a new value to the filter and computes the filtered value
+         * Adds a new value to the moving average filter and computes the average.
          * @param newValue new sample value, eg: 0
          */
         //% blockId=automationMAFilter
@@ -66,10 +68,13 @@ namespace automation {
 
     //% fixedInstance block="moving average filter 1"
     export const movingAverageFilter1 = new MovingAverageFilter();
+
     //% fixedInstance block="moving average filter 2"
     export const movingAverageFilter2 = new MovingAverageFilter();
+
     //% fixedInstance block="moving average filter 3"
     export const movingAverageFilter3 = new MovingAverageFilter();
+
     //% fixedInstance block="moving average filter 4"
     export const movingAverageFilter4 = new MovingAverageFilter();
 }
